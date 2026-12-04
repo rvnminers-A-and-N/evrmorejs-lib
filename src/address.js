@@ -114,9 +114,9 @@ function toOutputScript(address, network, asset) {
   } catch (e) {}
   if (decodeBase58) {
     if (decodeBase58.version === network.pubKeyHash)
-      return payments.p2pkh({ hash: decodeBase58.hash, asset }).output;
+      return payments.p2pkh({ hash: decodeBase58.hash, asset, network }).output;
     if (decodeBase58.version === network.scriptHash)
-      return payments.p2sh({ hash: decodeBase58.hash, asset }).output;
+      return payments.p2sh({ hash: decodeBase58.hash, asset, network }).output;
   } else {
     try {
       decodeBech32 = fromBech32(address);

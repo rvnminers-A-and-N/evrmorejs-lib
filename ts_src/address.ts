@@ -153,10 +153,11 @@ export function toOutputScript(
 
   if (decodeBase58) {
     if (decodeBase58.version === network.pubKeyHash)
-      return payments.p2pkh({ hash: decodeBase58.hash, asset })
+      return payments.p2pkh({ hash: decodeBase58.hash, asset, network })
         .output as Buffer;
     if (decodeBase58.version === network.scriptHash)
-      return payments.p2sh({ hash: decodeBase58.hash, asset }).output as Buffer;
+      return payments.p2sh({ hash: decodeBase58.hash, asset, network })
+        .output as Buffer;
   } else {
     try {
       decodeBech32 = fromBech32(address);

@@ -1,6 +1,6 @@
 import * as assert from 'assert';
 import { describe, it } from 'mocha';
-import { networks, payments, Transaction } from 'evrmorejs-lib';
+import { address, networks, payments, Transaction } from 'evrmorejs-lib';
 
 // 5 GOLD (500000000 units) locked on a P2SH script; the canonical bytes are
 // the ones Evrmore/Ravencoin core write (CScript << OP_EVR_ASSET << data <<
@@ -72,6 +72,21 @@ describe('asset transfer scripts', () => {
       .output!;
     assert.strictEqual(
       out.toString('hex'),
+      P2SH_GOLD.replace('65767274', '72766e74'),
+    );
+  });
+
+  it('address.toOutputScript passes the network to the payment', () => {
+    // the regtest/testnet P2SH address of HASH
+    const addr = '2MuCGH8WSi7mmzx2WM1dDWVdC3CoH8Ak7Z9';
+    const evr = address.toOutputScript(addr, networks.evrmoreRegtest, GOLD);
+    assert.strictEqual(evr.toString('hex'), P2SH_GOLD);
+    const net = Object.assign({}, networks.evrmoreRegtest, {
+      assetMarker: 'rvn',
+    });
+    const rvn = address.toOutputScript(addr, net, GOLD);
+    assert.strictEqual(
+      rvn.toString('hex'),
       P2SH_GOLD.replace('65767274', '72766e74'),
     );
   });
