@@ -1,6 +1,6 @@
 'use strict';
 Object.defineProperty(exports, '__esModule', { value: true });
-exports.evrmoreRegtest = exports.evrmoreTestnet = exports.evrmore = exports.testnet = exports.regtest = exports.bitcoin = void 0;
+exports.ravencoinRegtest = exports.ravencoinTestnet = exports.ravencoin = exports.evrmoreRegtest = exports.evrmoreTestnet = exports.evrmore = exports.testnet = exports.regtest = exports.bitcoin = void 0;
 exports.bitcoin = {
   messagePrefix: '\x18Bitcoin Signed Message:\n',
   bech32: 'bc',
@@ -69,4 +69,41 @@ exports.evrmoreRegtest = {
   scriptHash: 0xc4,
   wif: 0xef,
   assetMarker: 'evr',
+};
+// Ravencoin: the same layout as Evrmore, asset marker "rvn"
+exports.ravencoin = {
+  messagePrefix: '\x16Raven Signed Message:\n',
+  bech32: '',
+  bip32: {
+    public: 0x0488b21e,
+    private: 0x0488ade4,
+  },
+  pubKeyHash: 0x3c,
+  scriptHash: 0x7a,
+  wif: 0x80,
+  assetMarker: 'rvn',
+};
+exports.ravencoinTestnet = {
+  messagePrefix: '\x16Raven Signed Message:\n',
+  bech32: '',
+  bip32: {
+    public: 0x043587cf,
+    private: 0x04358394,
+  },
+  pubKeyHash: 0x6f,
+  scriptHash: 0xc4,
+  wif: 0xef,
+  assetMarker: 'rvn',
+};
+exports.ravencoinRegtest = {
+  messagePrefix: '\x16Raven Signed Message:\n',
+  bech32: '',
+  bip32: {
+    public: 0x043587cf,
+    private: 0x04358394,
+  },
+  pubKeyHash: 0x6f,
+  scriptHash: 0xc4,
+  wif: 0xef,
+  assetMarker: 'rvn',
 };

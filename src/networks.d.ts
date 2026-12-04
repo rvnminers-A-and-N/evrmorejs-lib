@@ -17,4 +17,7 @@ export declare const testnet: Network;
 export declare const evrmore: Network;
 export declare const evrmoreTestnet: Network;
 export declare const evrmoreRegtest: Network;
+export declare const ravencoin: Network;
+export declare const ravencoinTestnet: Network;
+export declare const ravencoinRegtest: Network;
 export {};

@@ -98,4 +98,38 @@ describe('asset transfer scripts', () => {
     assert.strictEqual(tx.outs[i].script.toString('hex'), P2SH_GOLD);
     assert.strictEqual(tx.outs[i].value, 0);
   });
+
+  it('Ravencoin networks: addresses and asset locks', () => {
+    const p2sh = Buffer.from(
+      'a9141560ea68776eb3a8c5d96b221c662aaa5e492f5f87',
+      'hex',
+    );
+    assert.strictEqual(
+      address.fromOutputScript(p2sh, networks.ravencoin),
+      'r8BdR6T8AmUwUsi6XxyddDUyTsjUXABFCb',
+    );
+    assert.strictEqual(
+      address.fromOutputScript(p2sh, networks.evrmore),
+      'e43XsqWUsMaewsXVoNz55TKNak1BBQE1Wv',
+    );
+    for (const n of [networks.ravencoinTestnet, networks.ravencoinRegtest]) {
+      assert.strictEqual(
+        address.fromOutputScript(p2sh, n),
+        '2MuCGH8WSi7mmzx2WM1dDWVdC3CoH8Ak7Z9',
+      );
+      assert.strictEqual(n.assetMarker, 'rvn');
+    }
+    const rvnGold = P2SH_GOLD.replace('65767274', '72766e74');
+    const main = address.toOutputScript(
+      'r8BdR6T8AmUwUsi6XxyddDUyTsjUXABFCb',
+      networks.ravencoin,
+      GOLD,
+    );
+    assert.strictEqual(main.toString('hex'), rvnGold);
+    const p2pkh = payments.p2pkh({
+      pubkey: PUBKEY,
+      network: networks.ravencoin,
+    });
+    assert.ok(/^R/.test(p2pkh.address!), p2pkh.address);
+  });
 });
