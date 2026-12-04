@@ -1,3 +1,4 @@
+import { assetTransferData } from '../asset';
 import * as bcrypto from '../crypto';
 import { evrmore as EVREMORE_NETWORK } from '../networks';
 import * as bscript from '../script';
@@ -95,17 +96,7 @@ export function p2sh(a: Payment, opts?: PaymentOpts): Payment {
     if (!o.hash) return;
     const baseOutput = [OPS.OP_HASH160, o.hash, OPS.OP_EQUAL];
     if (a.asset) {
-      const assetData = Buffer.concat([
-        Buffer.from([0x13]),
-        Buffer.from('65767274', 'hex'),
-        Buffer.from([a.asset.name.length]),
-        Buffer.from(a.asset.name, 'utf8'),
-        (() => {
-          const buffer = Buffer.alloc(8);
-          buffer.writeBigUInt64LE(BigInt(a.asset.amount));
-          return buffer;
-        })(),
-      ]);
+      const assetData = assetTransferData(a.asset, network);
       return bscript.compile([
         ...baseOutput,
         OPS.OP_EVR_ASSET,
@@ -123,17 +114,7 @@ export function p2sh(a: Payment, opts?: PaymentOpts): Payment {
   lazy.prop(o, 'input', () => {
     if (!a.redeem || !a.redeem.input || !a.redeem.output) return;
     if (a.asset) {
-      const assetData = Buffer.concat([
-        Buffer.from([0x13]),
-        Buffer.from('65767274', 'hex'),
-        Buffer.from([a.asset.name.length]),
-        Buffer.from(a.asset.name, 'utf8'),
-        (() => {
-          const buffer = Buffer.alloc(8);
-          buffer.writeBigUInt64LE(BigInt(a.asset.amount));
-          return buffer;
-        })(),
-      ]);
+      const assetData = assetTransferData(a.asset, network);
       return bscript.compile(
         ([] as Stack).concat(
           bscript.decompile(a.redeem.input) as Stack,

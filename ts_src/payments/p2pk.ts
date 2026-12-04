@@ -1,3 +1,4 @@
+import { assetTransferData } from '../asset';
 import { evrmore as EVREMORE_NETWORK } from '../networks';
 import * as bscript from '../script';
 import { isPoint, typeforce as typef } from '../types';
@@ -43,17 +44,7 @@ export function p2pk(a: Payment, opts?: PaymentOpts): Payment {
     if (!a.pubkey) return;
     const baseOutput = [a.pubkey, OPS.OP_CHECKSIG];
     if (a.asset) {
-      const assetData = Buffer.concat([
-        Buffer.from([0x13]),
-        Buffer.from('65767274', 'hex'), // Asset identifier
-        Buffer.from([a.asset.name.length]), // Name length
-        Buffer.from(a.asset.name, 'utf8'), // Asset name
-        (() => {
-          const buffer = Buffer.alloc(8);
-          buffer.writeBigUInt64LE(BigInt(a.asset.amount));
-          return buffer;
-        })(),
-      ]);
+      const assetData = assetTransferData(a.asset, network);
       return bscript.compile([...baseOutput, OPS.OP_EVR_ASSET, assetData]);
     }
     return bscript.compile(baseOutput);

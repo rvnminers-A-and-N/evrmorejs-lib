@@ -7,6 +7,7 @@ export interface Network {
   pubKeyHash: number;
   scriptHash: number;
   wif: number;
+  assetMarker?: string;
 }
 
 interface Bip32 {
@@ -58,6 +59,7 @@ export const evrmore: Network = {
   pubKeyHash: 0x21,
   scriptHash: 0x5c,
   wif: 0x80,
+  assetMarker: 'evr',
 };
 
 export const evrmoreTestnet: Network = {
@@ -70,6 +72,7 @@ export const evrmoreTestnet: Network = {
   pubKeyHash: 0x6f,
   scriptHash: 0xc4,
   wif: 0xef,
+  assetMarker: 'evr',
 };
 
 export const evrmoreRegtest: Network = {
@@ -82,4 +85,5 @@ export const evrmoreRegtest: Network = {
   pubKeyHash: 0x6f,
   scriptHash: 0xc4,
   wif: 0xef,
+  assetMarker: 'evr',
 };

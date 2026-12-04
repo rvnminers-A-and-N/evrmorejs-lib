@@ -1,3 +1,4 @@
+import { assetMarker, assetTransferData } from '../asset';
 import * as bcrypto from '../crypto';
 import { evrmore as EVREMORE_NETWORK } from '../networks';
 import * as bscript from '../script';
@@ -69,17 +70,7 @@ export function p2pkh(a: Payment, opts?: PaymentOpts): Payment {
     ];
 
     if (a.asset) {
-      const assetData = Buffer.concat([
-        Buffer.from([0x13]),
-        Buffer.from('65767274', 'hex'),
-        Buffer.from([a.asset.name.length]),
-        Buffer.from(a.asset.name, 'utf8'),
-        (() => {
-          const buffer = Buffer.alloc(8);
-          buffer.writeBigUInt64LE(BigInt(a.asset.amount));
-          return buffer;
-        })(),
-      ]);
+      const assetData = assetTransferData(a.asset, network);
 
       return bscript.compile([
         ...baseOutput,
@@ -110,11 +101,9 @@ export function p2pkh(a: Payment, opts?: PaymentOpts): Payment {
         a.signature,
         a.pubkey,
         OPS.OP_EVR_ASSET,
-        Buffer.from([0x13]),
-        Buffer.from([0x65]),
-        Buffer.from([0x76]),
-        Buffer.from([0x72]),
-        Buffer.from([0x74]),
+        ...Array.from(Buffer.from(assetMarker(network) + 't', 'utf8'), b =>
+          Buffer.from([b]),
+        ),
         Buffer.from([a.asset.name.length]),
         Buffer.from(a.asset.name, 'utf8'),
         (() => {

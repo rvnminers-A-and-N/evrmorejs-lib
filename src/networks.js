@@ -44,6 +44,7 @@ exports.evrmore = {
   pubKeyHash: 0x21,
   scriptHash: 0x5c,
   wif: 0x80,
+  assetMarker: 'evr',
 };
 exports.evrmoreTestnet = {
   messagePrefix: '\x18Evrmore Signed Message:\n',
@@ -55,6 +56,7 @@ exports.evrmoreTestnet = {
   pubKeyHash: 0x6f,
   scriptHash: 0xc4,
   wif: 0xef,
+  assetMarker: 'evr',
 };
 exports.evrmoreRegtest = {
   messagePrefix: '\x18Evrmore Signed Message:\n',
@@ -66,4 +68,5 @@ exports.evrmoreRegtest = {
   pubKeyHash: 0x6f,
   scriptHash: 0xc4,
   wif: 0xef,
+  assetMarker: 'evr',
 };

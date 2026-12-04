@@ -1,6 +1,7 @@
 'use strict';
 Object.defineProperty(exports, '__esModule', { value: true });
 exports.Transaction = void 0;
+const asset_1 = require('./asset');
 const bufferutils_1 = require('./bufferutils');
 const bcrypto = require('./crypto');
 const bscript = require('./script');
@@ -150,18 +151,16 @@ class Transaction {
     );
   }
   createAssetScript(scriptPubKey, asset) {
-    const assetData = Buffer.concat([
-      Buffer.from([0x13]),
-      Buffer.from('65767274', 'hex'),
-      Buffer.from(asset.name, 'utf8'),
-      Buffer.from(asset.amount.toString(), 'utf8'),
-    ]);
-    // Construct the asset script with custom opcodes
+    // The same transfer script as the payments write:
+    //   OP_EVR_ASSET <len> "evrt" <name len> <name> <amount LE8> OP_DROP
+    // A transaction has no network, so the marker is Evrmore's.
     return Buffer.concat([
       scriptPubKey,
-      Buffer.from([script_1.OPS.OP_EVR_ASSET]),
-      assetData,
-      Buffer.from([script_1.OPS.OP_DROP]),
+      bscript.compile([
+        script_1.OPS.OP_EVR_ASSET,
+        (0, asset_1.assetTransferData)(asset),
+        script_1.OPS.OP_DROP,
+      ]),
     ]);
   }
   hasWitnesses() {

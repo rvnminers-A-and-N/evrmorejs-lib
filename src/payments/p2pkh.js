@@ -1,6 +1,7 @@
 'use strict';
 Object.defineProperty(exports, '__esModule', { value: true });
 exports.p2pkh = p2pkh;
+const asset_1 = require('../asset');
 const bcrypto = require('../crypto');
 const networks_1 = require('../networks');
 const bscript = require('../script');
@@ -60,17 +61,7 @@ function p2pkh(a, opts) {
       OPS.OP_CHECKSIG,
     ];
     if (a.asset) {
-      const assetData = Buffer.concat([
-        Buffer.from([0x13]),
-        Buffer.from('65767274', 'hex'),
-        Buffer.from([a.asset.name.length]),
-        Buffer.from(a.asset.name, 'utf8'),
-        (() => {
-          const buffer = Buffer.alloc(8);
-          buffer.writeBigUInt64LE(BigInt(a.asset.amount));
-          return buffer;
-        })(),
-      ]);
+      const assetData = (0, asset_1.assetTransferData)(a.asset, network);
       return bscript.compile([
         ...baseOutput,
         OPS.OP_EVR_ASSET,
@@ -95,11 +86,10 @@ function p2pkh(a, opts) {
         a.signature,
         a.pubkey,
         OPS.OP_EVR_ASSET,
-        Buffer.from([0x13]),
-        Buffer.from([0x65]),
-        Buffer.from([0x76]),
-        Buffer.from([0x72]),
-        Buffer.from([0x74]),
+        ...Array.from(
+          Buffer.from((0, asset_1.assetMarker)(network) + 't', 'utf8'),
+          b => Buffer.from([b]),
+        ),
         Buffer.from([a.asset.name.length]),
         Buffer.from(a.asset.name, 'utf8'),
         (() => {

@@ -5,6 +5,7 @@ export interface Network {
     pubKeyHash: number;
     scriptHash: number;
     wif: number;
+    assetMarker?: string;
 }
 interface Bip32 {
     public: number;

@@ -1,3 +1,4 @@
+import { assetTransferData } from './asset';
 import {
   BufferReader,
   BufferWriter,
@@ -214,19 +215,16 @@ export class Transaction {
     scriptPubKey: Buffer,
     asset: { name: string; amount: number },
   ): Buffer {
-    const assetData = Buffer.concat([
-      Buffer.from([0x13]),
-      Buffer.from('65767274', 'hex'),
-      Buffer.from(asset.name, 'utf8'),
-      Buffer.from(asset.amount.toString(), 'utf8'),
-    ]);
-
-    // Construct the asset script with custom opcodes
+    // The same transfer script as the payments write:
+    //   OP_EVR_ASSET <len> "evrt" <name len> <name> <amount LE8> OP_DROP
+    // A transaction has no network, so the marker is Evrmore's.
     return Buffer.concat([
       scriptPubKey,
-      Buffer.from([opcodes.OP_EVR_ASSET]),
-      assetData,
-      Buffer.from([opcodes.OP_DROP]),
+      bscript.compile([
+        opcodes.OP_EVR_ASSET,
+        assetTransferData(asset),
+        opcodes.OP_DROP,
+      ]),
     ]);
   }
 
